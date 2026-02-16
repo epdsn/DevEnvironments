@@ -1,0 +1,51 @@
+{
+    "name": ".NET Dev Container",
+    "image": "mcr.microsoft.com/devcontainers/dotnet:8.0-bookworm",
+    
+    "features": {
+        "ghcr.io/devcontainers/features/git:1": {},
+        "ghcr.io/devcontainers/features/github-cli:1": {},
+        "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+    },
+    
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-dotnettools.csharp",
+                "ms-dotnettools.vscode-dotnet-runtime",
+                "ms-mssql.mssql",
+                "ms-vscode.makefile-tools",
+                "GitHub.copilot",
+                "ms-vscode-remote.remote-containers"
+            ],
+            "settings": {
+                "[csharp]": {
+                    "editor.defaultFormatter": "ms-dotnettools.csharp",
+                    "editor.formatOnSave": true
+                },
+                "dotnet.defaultSolutionOrFolder": ""
+            }
+        }
+    },
+    
+    "remoteUser": "vscode",
+    "remoteEnv": {
+        "DOTNET_USE_POLLING_FILE_WATCHER": "true"
+    },
+    
+    "mounts": [],
+    
+    "forwardPorts": [5000, 5001, 8080, 3000],
+    "portsAttributes": {
+        "5000": {
+            "label": "HTTP",
+            "onAutoForward": "notify"
+        },
+        "5001": {
+            "label": "HTTPS",
+            "onAutoForward": "notify"
+        }
+    },
+    
+    "postCreateCommand": "dotnet --version && dotnet tool install -g dotnet-ef && dotnet new --list"
+}
